@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' data: blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Benefits Wallet</title>
+<meta name="theme-color" content="#123c3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Benefits">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>Benefits Wallet</h1><p class="sub">Your health &amp; welfare plans, on this device</p></div>
+  <button id="add" class="btn primary">Add card</button>
+</header>
+<p id="warn" class="warn" hidden></p>
+<main>
+  <input id="search" type="search" placeholder="Search plan, carrier or person" aria-label="Search cards" hidden>
+  <div id="people" class="chips"></div>
+  <div id="list"></div>
+  <footer id="foot">
+    <p>Cards and photos are saved only in this browser and are never uploaded. Anyone who can unlock this device can open them, and clearing browser data deletes them, so keep a backup somewhere private.</p>
+    <div class="row"><button class="btn" id="export">Save backup</button><button class="btn" id="import">Restore backup</button></div>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </footer>
+</main>
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+<div id="toast" role="status"></div>
+<script src="vendor/tesseract.min.js"></script>
+<script src="parse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
